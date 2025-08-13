@@ -1,0 +1,21 @@
+import { useState } from "react";
+import { ethers } from "ethers";
+
+export function useWallet() {
+  const [account, setAccount] = useState(null);
+
+  const connect = async () => {
+    if (window.ethereum) {
+      const accounts = await window.ethereum.request({
+        method: "eth_requestAccounts",
+      });
+      setAccount(accounts[0]);
+    } else {
+      alert("Please install MetaMask");
+    }
+  };
+
+  const disconnect = () => setAccount(null);
+
+  return { connect, disconnect, account };
+}
