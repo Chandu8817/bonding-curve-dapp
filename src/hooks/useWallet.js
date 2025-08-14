@@ -10,12 +10,15 @@ export function useWallet() {
         method: "eth_requestAccounts",
       });
       setAccount(accounts[0]);
+      window.localStorage.setItem("walletAddress", accounts[0]);
     } else {
       alert("Please install MetaMask");
     }
   };
 
-  const disconnect = () => setAccount(null);
+  const disconnect = () =>{ setAccount(null)
+    window.localStorage.removeItem("walletAddress");
+  };
 
   return { connect, disconnect, account };
 }

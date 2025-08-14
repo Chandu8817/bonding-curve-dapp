@@ -8,7 +8,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/create" element={<CreateToken />} />
-      <Route path="/token/:id" element={<TokenDetail />} />
+      <Route path="/token/:address" element={<TokenDetail />} />
     </Routes>
   );
 }

@@ -47,7 +47,7 @@ export const useContract = (contractAddress, abi) => {
         setLoading(true);
         setError(null);
         try {
-            
+            debugger
             const contract = await getWriteContract();
             const tx = await contract[methodName](...args, { value });
             await tx.wait();

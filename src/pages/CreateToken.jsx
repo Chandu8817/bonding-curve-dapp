@@ -9,7 +9,7 @@ export default function CreateToken() {
   const [form, setForm] = useState({ name: "", symbol: "" });
   const [account, setAccount] = useState(null);
   const contractService = useContract(
-    "0x30E3917Eb8688e1C7ecBccef1d17C60d11a98a70",
+    "0x5cd5ee1d426aCD69e668bb563536f607aFC3cb7A",
     ABI.abi
   );
   useEffect(() => {
@@ -38,17 +38,13 @@ export default function CreateToken() {
 
   try {
     // 1. Send transaction
-    const tx = await nftService.write(
+    const tx = await contractService.write(
       "createToken",
       0n,
       form.name,
       form.symbol,
-      ethers.parseUnits("1000000000", 18),
-      ethers.parseUnits("1", 15),
-      ethers.parseUnits("1", 15),
-      ethers.parseUnits("5", 18),
-      200,
-      account
+      ethers.parseUnits("10000000000", 18),
+     
     );
 
     console.log("Transaction sent:", tx.hash);

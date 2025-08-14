@@ -9,8 +9,7 @@ import { Link } from "react-router-dom";
 export default function TokenCard({ token }) {
   return (
     <div className="group relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-200 dark:border-gray-700">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-secondary-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-      
+     
       <div className="relative">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{token.name}</h2>
@@ -41,8 +40,8 @@ export default function TokenCard({ token }) {
 
         <ProgressBar progress={token.progress} />
           <Link
-          to={`/token/${token.id}`}
-          className="mt-4 inline-flex items-center w-full justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
+          to={`/token/${token.address}`}
+          className="mt-4 inline-flex items-center w-full justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-black bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200"
         >
           <span>View Details</span>
           <svg className="ml-2 h-4 w-4" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
